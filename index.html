@@ -1,0 +1,2177 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <meta charset="UTF-8" />
+  <title>Alexandre · 8.º ano · 3.º Período</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <style>
+    :root {
+      --bg: #0f172a;
+      --bg-alt: #020617;
+      --card: #020617;
+      --accent: #38bdf8;
+      --accent-soft: rgba(56, 189, 248, 0.15);
+      --accent-strong: #0ea5e9;
+      --text: #e5e7eb;
+      --muted: #9ca3af;
+      --good: #22c55e;
+      --mid: #eab308;
+      --warn: #f97316;
+      --border: #1f2937;
+      --shadow-soft: 0 18px 45px rgba(15, 23, 42, 0.9);
+      --radius-lg: 18px;
+      --radius-md: 12px;
+      --radius-pill: 999px;
+      --transition-fast: 0.18s ease-out;
+      --transition-med: 0.25s ease-out;
+      --font-main: system-ui, -apple-system, BlinkMacSystemFont, "SF Pro Text",
+        "Segoe UI", sans-serif;
+      --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco,
+        Consolas, "Liberation Mono", "Courier New", monospace;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: var(--font-main);
+      background: radial-gradient(circle at top, #1e293b 0, #020617 45%, #000 100%);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      align-items: stretch;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .app-shell {
+      display: flex;
+      flex-direction: row;
+      max-width: 1200px;
+      width: 100%;
+      background: linear-gradient(145deg, rgba(15, 23, 42, 0.98), rgba(2, 6, 23, 0.98));
+      border-radius: 24px;
+      border: 1px solid rgba(148, 163, 184, 0.18);
+      box-shadow: var(--shadow-soft);
+      overflow: hidden;
+      backdrop-filter: blur(18px);
+    }
+
+    /* Vertical tabs */
+    .sidebar {
+      width: 260px;
+      background: radial-gradient(circle at top left, #0b1120 0, #020617 55%, #000 100%);
+      border-right: 1px solid rgba(30, 64, 175, 0.4);
+      padding: 18px 14px 18px 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 8px 10px;
+      border-radius: var(--radius-md);
+      background: radial-gradient(circle at top left, rgba(56, 189, 248, 0.18), transparent 55%);
+    }
+
+    .brand-avatar {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      background: conic-gradient(from 210deg, #38bdf8, #22c55e, #eab308, #38bdf8);
+      padding: 2px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .brand-avatar-inner {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      background: radial-gradient(circle at 30% 20%, #1e293b, #020617 70%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 18px;
+      color: #e5f3ff;
+    }
+
+    .brand-text-main {
+      font-size: 15px;
+      font-weight: 600;
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+      color: #e5e7eb;
+    }
+
+    .brand-text-sub {
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .sidebar-section-title {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      color: #6b7280;
+      padding: 0 4px;
+    }
+
+    .tab-list {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      overflow-y: auto;
+      padding-right: 4px;
+    }
+
+    .tab-button {
+      border: none;
+      outline: none;
+      background: transparent;
+      color: var(--muted);
+      text-align: left;
+      padding: 8px 10px;
+      border-radius: 999px;
+      font-size: 13px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      cursor: pointer;
+      transition: background var(--transition-fast), color var(--transition-fast),
+        transform var(--transition-fast), box-shadow var(--transition-fast);
+      position: relative;
+    }
+
+    .tab-button span.badge {
+      font-size: 10px;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: rgba(15, 23, 42, 0.9);
+      border: 1px solid rgba(148, 163, 184, 0.4);
+      color: #e5e7eb;
+      margin-left: auto;
+    }
+
+    .tab-button .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 999px;
+      background: rgba(148, 163, 184, 0.6);
+    }
+
+    .tab-button.active {
+      background: radial-gradient(circle at left, rgba(56, 189, 248, 0.35), rgba(15, 23, 42, 0.95));
+      color: #e5e7eb;
+      box-shadow: 0 0 0 1px rgba(56, 189, 248, 0.5), 0 12px 30px rgba(15, 23, 42, 0.9);
+      transform: translateX(2px);
+    }
+
+    .tab-button.active .dot {
+      background: #22c55e;
+      box-shadow: 0 0 0 4px rgba(34, 197, 94, 0.25);
+    }
+
+    .tab-button:hover:not(.active) {
+      background: rgba(15, 23, 42, 0.9);
+      color: #e5e7eb;
+      transform: translateX(1px);
+    }
+
+    .sidebar-footer {
+      margin-top: auto;
+      font-size: 11px;
+      color: #6b7280;
+      padding: 6px 6px 2px;
+      border-top: 1px solid rgba(30, 64, 175, 0.4);
+    }
+
+    .sidebar-footer strong {
+      color: #e5e7eb;
+      font-weight: 500;
+    }
+
+    /* Main content */
+    .content {
+      flex: 1;
+      padding: 18px 20px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      overflow: hidden;
+    }
+
+    .content-header {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .title-block {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .title-block h1 {
+      font-size: 22px;
+      letter-spacing: 0.02em;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .title-pill {
+      font-size: 11px;
+      padding: 3px 10px;
+      border-radius: var(--radius-pill);
+      border: 1px solid rgba(148, 163, 184, 0.5);
+      color: var(--muted);
+    }
+
+    .title-block p {
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .header-chip-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .chip {
+      font-size: 11px;
+      padding: 4px 10px;
+      border-radius: var(--radius-pill);
+      border: 1px solid rgba(148, 163, 184, 0.4);
+      background: rgba(15, 23, 42, 0.9);
+      color: #e5e7eb;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .chip-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 999px;
+      background: #22c55e;
+      box-shadow: 0 0 0 3px rgba(34, 197, 94, 0.25);
+    }
+
+    .chip-warn {
+      border-color: rgba(248, 250, 252, 0.2);
+      background: rgba(127, 29, 29, 0.7);
+      color: #fee2e2;
+    }
+
+    .chip-warn .chip-dot {
+      background: #f97316;
+      box-shadow: 0 0 0 3px rgba(248, 113, 113, 0.35);
+    }
+
+    .chip-soft {
+      border-color: rgba(56, 189, 248, 0.5);
+      background: rgba(15, 23, 42, 0.9);
+    }
+
+    .tab-panel {
+      display: none;
+      flex-direction: column;
+      gap: 14px;
+      height: 100%;
+      overflow: hidden;
+    }
+
+    .tab-panel.active {
+      display: flex;
+    }
+
+    .panel-scroll {
+      flex: 1;
+      overflow-y: auto;
+      padding-right: 4px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .card {
+      background: radial-gradient(circle at top left, rgba(15, 23, 42, 0.95), rgba(2, 6, 23, 0.98));
+      border-radius: var(--radius-lg);
+      border: 1px solid rgba(31, 41, 55, 0.9);
+      padding: 12px 14px;
+      box-shadow: 0 14px 35px rgba(15, 23, 42, 0.9);
+    }
+
+    .card-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+
+    .card-title {
+      font-size: 14px;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .card-subtitle {
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .pill {
+      font-size: 11px;
+      padding: 2px 8px;
+      border-radius: var(--radius-pill);
+      border: 1px solid rgba(148, 163, 184, 0.5);
+      color: var(--muted);
+    }
+
+    .pill-good {
+      border-color: rgba(34, 197, 94, 0.7);
+      color: #bbf7d0;
+      background: rgba(22, 163, 74, 0.15);
+    }
+
+    .pill-mid {
+      border-color: rgba(234, 179, 8, 0.7);
+      color: #fef9c3;
+      background: rgba(202, 138, 4, 0.15);
+    }
+
+    .pill-warn {
+      border-color: rgba(249, 115, 22, 0.7);
+      color: #fed7aa;
+      background: rgba(194, 65, 12, 0.18);
+    }
+
+    .grid {
+      display: grid;
+      gap: 8px;
+    }
+
+    .grid-2 {
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    }
+
+    .grid-3 {
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    }
+
+    .stat-card {
+      background: radial-gradient(circle at top, rgba(15, 23, 42, 0.95), rgba(15, 23, 42, 0.98));
+      border-radius: var(--radius-md);
+      border: 1px solid rgba(31, 41, 55, 0.9);
+      padding: 8px 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .stat-label {
+      font-size: 11px;
+      color: var(--muted);
+    }
+
+    .stat-main {
+      font-size: 16px;
+      font-weight: 600;
+      display: flex;
+      align-items: baseline;
+      gap: 6px;
+    }
+
+    .stat-tag {
+      font-size: 11px;
+      padding: 1px 7px;
+      border-radius: var(--radius-pill);
+      border: 1px solid rgba(148, 163, 184, 0.5);
+      color: var(--muted);
+    }
+
+    .stat-tag-good {
+      border-color: rgba(34, 197, 94, 0.7);
+      color: #bbf7d0;
+    }
+
+    .stat-tag-mid {
+      border-color: rgba(234, 179, 8, 0.7);
+      color: #fef9c3;
+    }
+
+    .stat-tag-warn {
+      border-color: rgba(249, 115, 22, 0.7);
+      color: #fed7aa;
+    }
+
+    .stat-extra {
+      font-size: 11px;
+      color: var(--muted);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 12px;
+      margin-top: 4px;
+    }
+
+    th,
+    td {
+      padding: 6px 8px;
+      text-align: left;
+      border-bottom: 1px solid rgba(31, 41, 55, 0.9);
+    }
+
+    th {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: #9ca3af;
+      background: rgba(15, 23, 42, 0.9);
+      position: sticky;
+      top: 0;
+      z-index: 1;
+    }
+
+    tr:nth-child(even) td {
+      background: rgba(15, 23, 42, 0.65);
+    }
+
+    tr:nth-child(odd) td {
+      background: rgba(15, 23, 42, 0.9);
+    }
+
+    .grade-pill {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 24px;
+      padding: 2px 8px;
+      border-radius: var(--radius-pill);
+      font-size: 12px;
+      font-weight: 600;
+      border: 1px solid rgba(148, 163, 184, 0.5);
+      background: rgba(15, 23, 42, 0.9);
+    }
+
+    .grade-5 {
+      border-color: rgba(34, 197, 94, 0.9);
+      color: #bbf7d0;
+      background: rgba(22, 163, 74, 0.18);
+    }
+
+    .grade-4 {
+      border-color: rgba(56, 189, 248, 0.9);
+      color: #e0f2fe;
+      background: rgba(37, 99, 235, 0.18);
+    }
+
+    .grade-3 {
+      border-color: rgba(234, 179, 8, 0.9);
+      color: #fef9c3;
+      background: rgba(202, 138, 4, 0.18);
+    }
+
+    .grade-2,
+    .grade-1 {
+      border-color: rgba(248, 113, 113, 0.9);
+      color: #fee2e2;
+      background: rgba(127, 29, 29, 0.6);
+    }
+
+    .qual-pill {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 2px 8px;
+      border-radius: var(--radius-pill);
+      font-size: 11px;
+      border: 1px solid rgba(148, 163, 184, 0.5);
+      background: rgba(15, 23, 42, 0.9);
+    }
+
+    .qual-mb {
+      border-color: rgba(34, 197, 94, 0.9);
+      color: #bbf7d0;
+      background: rgba(22, 163, 74, 0.18);
+    }
+
+    .qual-b {
+      border-color: rgba(56, 189, 248, 0.9);
+      color: #e0f2fe;
+      background: rgba(37, 99, 235, 0.18);
+    }
+
+    .qual-s {
+      border-color: rgba(234, 179, 8, 0.9);
+      color: #fef9c3;
+      background: rgba(202, 138, 4, 0.18);
+    }
+
+    .hint {
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 4px;
+    }
+
+    .hint strong {
+      color: #e5e7eb;
+      font-weight: 500;
+    }
+
+    .textarea-label {
+      font-size: 12px;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+
+    textarea {
+      width: 100%;
+      min-height: 70px;
+      resize: vertical;
+      border-radius: var(--radius-md);
+      border: 1px solid rgba(31, 41, 55, 0.9);
+      background: rgba(15, 23, 42, 0.95);
+      color: var(--text);
+      padding: 8px 10px;
+      font-family: var(--font-main);
+      font-size: 12px;
+      outline: none;
+      transition: border var(--transition-fast), box-shadow var(--transition-fast),
+        background var(--transition-fast);
+    }
+
+    textarea:focus {
+      border-color: rgba(56, 189, 248, 0.9);
+      box-shadow: 0 0 0 1px rgba(56, 189, 248, 0.7);
+      background: rgba(15, 23, 42, 0.98);
+    }
+
+    .footer-note {
+      font-size: 11px;
+      color: var(--muted);
+      border-top: 1px dashed rgba(55, 65, 81, 0.9);
+      padding-top: 6px;
+      margin-top: 4px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .footer-note span.icon {
+      font-size: 13px;
+    }
+
+    .conclusion-highlight {
+      font-size: 13px;
+      line-height: 1.5;
+      background: radial-gradient(circle at top left, rgba(56, 189, 248, 0.18), rgba(15, 23, 42, 0.98));
+      border-radius: var(--radius-lg);
+      border: 1px solid rgba(56, 189, 248, 0.6);
+      padding: 10px 12px;
+      box-shadow: 0 16px 40px rgba(15, 23, 42, 0.95);
+    }
+
+    .conclusion-highlight strong {
+      color: #e5e7eb;
+    }
+
+    .badge-inline {
+      font-size: 11px;
+      padding: 2px 8px;
+      border-radius: var(--radius-pill);
+      border: 1px solid rgba(148, 163, 184, 0.5);
+      background: rgba(15, 23, 42, 0.9);
+      color: #e5e7eb;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .badge-inline span.dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 999px;
+      background: #22c55e;
+    }
+
+    @media (max-width: 900px) {
+      .app-shell {
+        flex-direction: column;
+        max-height: none;
+      }
+
+      .sidebar {
+        width: 100%;
+        border-right: none;
+        border-bottom: 1px solid rgba(30, 64, 175, 0.4);
+        flex-direction: row;
+        align-items: flex-start;
+        gap: 10px;
+        padding: 10px;
+        overflow-x: auto;
+      }
+
+      .brand {
+        min-width: 180px;
+      }
+
+      .sidebar-section-title {
+        display: none;
+      }
+
+      .tab-list {
+        flex-direction: row;
+        flex-wrap: nowrap;
+        gap: 6px;
+        padding-right: 0;
+      }
+
+      .tab-button {
+        white-space: nowrap;
+        padding: 6px 10px;
+        font-size: 12px;
+      }
+
+      .content {
+        padding: 12px;
+      }
+
+      .title-block h1 {
+        font-size: 18px;
+      }
+    }
+
+    @media (max-width: 600px) {
+      body {
+        padding: 8px;
+      }
+
+      .app-shell {
+        border-radius: 18px;
+      }
+
+      .card {
+        padding: 10px;
+      }
+
+      .stat-main {
+        font-size: 14px;
+      }
+
+      table {
+        font-size: 11px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-avatar">
+          <div class="brand-avatar-inner">A</div>
+        </div>
+        <div>
+          <div class="brand-text-main">Alexandre · 8.º ano</div>
+          <div class="brand-text-sub">Colégio Novo da Maia · 3.º Período</div>
+        </div>
+      </div>
+
+      <div class="sidebar-section-title">Visão geral</div>
+      <div class="tab-list">
+        <button class="tab-button active" data-tab="overview">
+          <span class="dot"></span>
+          Panorama geral
+          <span class="badge">3 períodos</span>
+        </button>
+      </div>
+
+      <div class="sidebar-section-title">Disciplinas</div>
+      <div class="tab-list">
+        <button class="tab-button" data-tab="pt"><span class="dot"></span>Português</button>
+        <button class="tab-button" data-tab="en"><span class="dot"></span>Inglês</button>
+        <button class="tab-button" data-tab="hist"><span class="dot"></span>História</button>
+        <button class="tab-button" data-tab="geo"><span class="dot"></span>Geografia</button>
+        <button class="tab-button" data-tab="mat"><span class="dot"></span>Matemática</button>
+        <button class="tab-button" data-tab="cn"><span class="dot"></span>Ciências Naturais</button>
+        <button class="tab-button" data-tab="fq"><span class="dot"></span>Físico-Química</button>
+        <button class="tab-button" data-tab="ev"><span class="dot"></span>Educação Visual</button>
+        <button class="tab-button" data-tab="ef"><span class="dot"></span>Educação Física</button>
+        <button class="tab-button" data-tab="tic"><span class="dot"></span>TIC · Multimédia</button>
+        <button class="tab-button" data-tab="cid"><span class="dot"></span>Cidadania e Des.</button>
+        <button class="tab-button" data-tab="fil"><span class="dot"></span>Filosofia</button>
+        <button class="tab-button" data-tab="teatro"><span class="dot"></span>Teatro e Comunicação</button>
+        <button class="tab-button" data-tab="de"><span class="dot"></span>Alemão</button>
+        <button class="tab-button" data-tab="bu"><span class="dot"></span>B.U+</button>
+      </div>
+
+      <div class="sidebar-section-title">Final</div>
+      <div class="tab-list">
+        <button class="tab-button" data-tab="conclusao">
+          <span class="dot"></span>
+          Conclusão geral
+        </button>
+      </div>
+
+      <div class="sidebar-footer">
+        <div><strong>Modo de leitura:</strong> escolhe uma disciplina de cada vez, sem pressa. 📚</div>
+        <div>Compara-te apenas contigo próprio — versão 8.º ano vs. versão 7.º ano 😉</div>
+      </div>
+    </aside>
+
+    <main class="content">
+      <header class="content-header">
+        <div class="title-block">
+          <h1>
+            📊 Visão geral
+            <span class="title-pill">3.º Período · 8.º ano</span>
+          </h1>
+          <p>Um painel para veres, com calma, o caminho que fizeste este ano — disciplina a disciplina.</p>
+        </div>
+        <div class="header-chip-row">
+          <div class="chip chip-soft">
+            <span class="chip-dot"></span>
+            Foco: melhorar em pequenos passos
+          </div>
+          <div class="chip">
+            🎯 Objetivo: comparar-te contigo, não com os outros
+          </div>
+          <div class="chip chip-warn">
+            ⏱️ Provas nacionais não têm “tempo extra”
+          </div>
+        </div>
+      </header>
+
+      <!-- OVERVIEW TAB -->
+      <section class="tab-panel active" id="tab-overview">
+        <div class="panel-scroll">
+          <section class="card">
+            <div class="card-header">
+              <div>
+                <div class="card-title">Resumo das classificações numéricas</div>
+                <div class="card-subtitle">Notas finais por período · 1.º → 2.º → 3.º</div>
+              </div>
+            </div>
+            <div class="grid grid-3">
+              <div class="stat-card">
+                <div class="stat-label">Português</div>
+                <div class="stat-main">
+                  <span class="grade-pill grade-4">4</span>
+                  <span class="stat-tag stat-tag-mid">Área desafiante, mas estável</span>
+                </div>
+                <div class="stat-extra">
+                  Mantiveste o 4 todo o ano numa disciplina que é, por natureza, mais difícil para ti. 💪
+                </div>
+              </div>
+              <div class="stat-card">
+                <div class="stat-label">Matemática</div>
+                <div class="stat-main">
+                  <span class="grade-pill grade-4">4</span>
+                  <span class="stat-tag stat-tag-good">Talento natural</span>
+                </div>
+                <div class="stat-extra">
+                  A prof. vê-te como aluno de 5 — com um pouco mais de foco e organização, chegas lá. 🧠
+                </div>
+              </div>
+              <div class="stat-card">
+                <div class="stat-label">Inglês</div>
+                <div class="stat-main">
+                  <span class="grade-pill grade-4">4</span>
+                  <span class="stat-tag stat-tag-mid">Podes ir mais longe</span>
+                </div>
+                <div class="stat-extra">
+                  A prof. diz que consegues mais — aqui é mais “esforço” do que “dificuldade real”. 🎧📺
+                </div>
+              </div>
+              <div class="stat-card">
+                <div class="stat-label">Alemão</div>
+                <div class="stat-main">
+                  <span class="grade-pill grade-5">5</span>
+                  <span class="stat-tag stat-tag-good">Super força</span>
+                </div>
+                <div class="stat-extra">
+                  Andas entre 85–100% — talento + contexto em casa = combo muito forte. 🇩🇪
+                </div>
+              </div>
+              <div class="stat-card">
+                <div class="stat-label">Ciências / FQ</div>
+                <div class="stat-main">
+                  <span class="grade-pill grade-5">5</span>
+                  <span class="stat-tag stat-tag-good">Muito sólido</span>
+                </div>
+                <div class="stat-extra">
+                  Ciências Naturais (5–4–5) e Físico-Química (4–5–5): evolução muito boa nas áreas científicas. 🔬
+                </div>
+              </div>
+              <div class="stat-card">
+                <div class="stat-label">Outras disciplinas</div>
+                <div class="stat-main">
+                  <span class="grade-pill grade-5">5</span>
+                  <span class="stat-tag stat-tag-good">Consistência</span>
+                </div>
+                <div class="stat-extra">
+                  Educação Visual, Educação Física, Cidadania, Filosofia, B.U+, Teatro: zona de conforto bem construída. 🎭⚽
+                </div>
+              </div>
+            </div>
+
+            <table>
+              <thead>
+                <tr>
+                  <th>Disciplina</th>
+                  <th>1.º P</th>
+                  <th>2.º P</th>
+                  <th>3.º P</th>
+                  <th>Comentário de evolução</th>
+                  <th>Pontos a melhorar (pequenos passos)</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Português</td>
+                  <td><span class="grade-pill grade-4">4</span></td>
+                  <td><span class="grade-pill grade-4">4</span></td>
+                  <td><span class="grade-pill grade-4">4</span></td>
+                  <td>
+                    Mantiveste o 4 todo o ano numa disciplina que é, para ti, a mais difícil. Isso mostra que, mesmo com ansiedade e tensão nos testes, consegues segurar o nível.
+                  </td>
+                  <td>
+                    Ler 10–20 min de textos literários em voz baixa por dia 📖; treinar interpretação (Escola Virtual) e não depender de “tempo extra” — foca-te em gerir melhor o tempo de teste.
+                  </td>
+                </tr>
+                <tr>
+                  <td>Inglês</td>
+                  <td><span class="grade-pill grade-4">4</span></td>
+                  <td><span class="grade-pill grade-4">4</span></td>
+                  <td><span class="grade-pill grade-4">4</span></td>
+                  <td>
+                    Nota estável, mas a prof. diz claramente que consegues mais. Em aula estás muito bem, educado e participativo — o que falha é o estudo antes de alguns testes.
+                  </td>
+                  <td>
+                    Ver séries/filmes em EN com legendas em EN 🎬; fazer um mini-resumo em inglês de vez em quando; antes dos testes, 20–30 min de revisão focada em vocabulário e estruturas.
+                  </td>
+                </tr>
+                <tr>
+                  <td>História</td>
+                  <td><span class="grade-pill grade-4">4</span></td>
+                  <td><span class="grade-pill grade-5">5</span></td>
+                  <td><span class="grade-pill grade-5">5</span></td>
+                  <td>
+                    Evolução clara: de 4 para 5 e mantiveste o 5. Mostra que, quando organizas o estudo e entendes bem as relações entre os temas, consegues subir e manter.
+                  </td>
+                  <td>
+                    Continuar a usar esquemas, linhas do tempo e mapas mentais 🧠; rever rapidamente antes dos testes para não perder detalhes simples.
+                  </td>
+                </tr>
+                <tr>
+                  <td>Geografia</td>
+                  <td><span class="grade-pill grade-4">4</span></td>
+                  <td><span class="grade-pill grade-5">5</span></td>
+                  <td><span class="grade-pill grade-5">5</span></td>
+                  <td>
+                    Tal como em História, subiste para 5 e mantiveste. Boa leitura de mapas e fenómenos geográficos, com sentido crítico.
+                  </td>
+                  <td>
+                    Manter o hábito de organizar a informação em tabelas e esquemas; fazer 2–3 exercícios de leitura de mapas antes dos testes. 🗺️
+                  </td>
+                </tr>
+                <tr>
+                  <td>Matemática</td>
+                  <td><span class="grade-pill grade-4">4</span></td>
+                  <td><span class="grade-pill grade-4">4</span></td>
+                  <td><span class="grade-pill grade-4">4</span></td>
+                  <td>
+                    Nota estável, mas abaixo do teu potencial real (a prof. e os pais veem-te como aluno de 5). Houve um teste em que baixaste por falta de estudo e distrações.
+                  </td>
+                  <td>
+                    2 exercícios por dia de problemas (especialmente “traduzir” PT → Mat) ➕ usar calculadora quando é permitido ➕ organizar melhor as respostas para evitar erros por riscos e confusão.
+                  </td>
+                </tr>
+                <tr>
+                  <td>Ciências Naturais</td>
+                  <td><span class="grade-pill grade-5">5</span></td>
+                  <td><span class="grade-pill grade-4">4</span></td>
+                  <td><span class="grade-pill grade-5">5</span></td>
+                  <td>
+                    Começaste muito forte, baixaste um pouco e voltaste a subir. Mostra que, quando voltas a focar, recuperas rapidamente.
+                  </td>
+                  <td>
+                    Rever apontamentos logo após as aulas 🧪; fazer pequenos resumos; não deixar acumular matéria antes dos testes.
+                  </td>
+                </tr>
+                <tr>
+                  <td>Físico-Química</td>
+                  <td><span class="grade-pill grade-4">4</span></td>
+                  <td><span class="grade-pill grade-5">5</span></td>
+                  <td><span class="grade-pill grade-5">5</span></td>
+                  <td>
+                    Evolução muito boa: de 4 para 5 e mantiveste. Mostra que ganhaste confiança nos laboratórios e na interpretação de fenómenos.
+                  </td>
+                  <td>
+                    Continuar a organizar bem os dados dos problemas; escrever raciocínios de forma clara; manter atenção às unidades e linguagem científica. ⚗️
+                  </td>
+                </tr>
+                <tr>
+                  <td>Educação Visual</td>
+                  <td><span class="grade-pill grade-5">5</span></td>
+                  <td><span class="grade-pill grade-5">5</span></td>
+                  <td><span class="grade-pill grade-5">5</span></td>
+                  <td>
+                    Consistência total — portefólio organizado, criatividade e boa autoanálise. Zona de conforto bem construída.
+                  </td>
+                  <td>
+                    Explorar projetos pessoais (desenho, design, etc.) 🎨; usar esta disciplina para treinar foco e cumprimento de prazos.
+                  </td>
+                </tr>
+                <tr>
+                  <td>Educação Física</td>
+                  <td><span class="grade-pill grade-5">5</span></td>
+                  <td><span class="grade-pill grade-5">5</span></td>
+                  <td><span class="grade-pill grade-5">5</span></td>
+                  <td>
+                    Muito bom em cooperação, regras e capacidades motoras. Mostra disciplina, respeito e empenho.
+                  </td>
+                  <td>
+                    Manter o espírito de equipa ⚽; usar o desporto como forma de gerir stress antes de testes.
+                  </td>
+                </tr>
+                <tr>
+                  <td>Cidadania e Des.</td>
+                  <td><span class="grade-pill grade-5">5</span></td>
+                  <td><span class="grade-pill grade-5">5</span></td>
+                  <td><span class="grade-pill grade-5">5</span></td>
+                  <td>
+                    Participas, cooperas, cumpres regras e contribuis para um clima positivo. Isto diz muito sobre quem és como pessoa.
+                  </td>
+                  <td>
+                    Continuar a ser exemplo de respeito e colaboração; usar estes projetos para treinar autonomia. 🌱
+                  </td>
+                </tr>
+                <tr>
+                  <td>Filosofia</td>
+                  <td><span class="grade-pill grade-5">5</span></td>
+                  <td><span class="grade-pill grade-5">5</span></td>
+                  <td><span class="grade-pill grade-5">5</span></td>
+                  <td>
+                    Pensas, argumentas, contra-argumentas e fundamentas ideias com respeito. Excelente base para qualquer área futura.
+                  </td>
+                  <td>
+                    Guardar algumas das melhores ideias em notas; treinar explicar conceitos difíceis de forma simples. 💭
+                  </td>
+                </tr>
+                <tr>
+                  <td>Teatro e Comunicação</td>
+                  <td>-</td>
+                  <td>-</td>
+                  <td><span class="grade-pill grade-5">5</span></td>
+                  <td>
+                    Entraste mais tarde e terminaste logo com 5 — domínio de técnicas, criatividade e boa cooperação.
+                  </td>
+                  <td>
+                    Usar o teatro para ganhar ainda mais confiança na comunicação em PT e EN; treinar voz e presença. 🎭
+                  </td>
+                </tr>
+                <tr>
+                  <td>Alemão</td>
+                  <td><span class="grade-pill grade-5">5</span></td>
+                  <td><span class="grade-pill grade-5">5</span></td>
+                  <td><span class="grade-pill grade-5">5</span></td>
+                  <td>
+                    Talento claro, com apoio em casa. Expressão oral e compreensão muito fortes; escrita também em bom nível.
+                  </td>
+                  <td>
+                    Escrever pequenos textos sobre o teu dia em alemão; manter contacto diário com a língua (música, vídeos, conversas). 🇩🇪
+                  </td>
+                </tr>
+                <tr>
+                  <td>B.U+</td>
+                  <td><span class="grade-pill grade-5">5</span></td>
+                  <td><span class="grade-pill grade-5">5</span></td>
+                  <td><span class="grade-pill grade-5">5</span></td>
+                  <td>
+                    Mostras organização, reflexão e motivação. Usas o “Be Your Story” como ferramenta de crescimento.
+                  </td>
+                  <td>
+                    Continuar a usar o diário para perceber o que funciona melhor para ti em estudo, sono e bem-estar. 📓
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+
+            <p class="hint">
+              💡 <strong>Ideia geral:</strong> tens várias áreas de força (Mat, Alemão, Ciências, FQ, EV, EF, Filosofia, Cidadania, B.U+)
+              e duas zonas onde podes crescer muito com pequenos ajustes: <strong>Português</strong> e <strong>Inglês</strong>.
+            </p>
+          </section>
+
+          <section class="card">
+            <div class="card-header">
+              <div class="card-title">Como ler as avaliações qualitativas</div>
+            </div>
+            <p class="card-subtitle">
+              A escola usa descrições como “Muito Bom”, “Bom”, “Suficiente” para explicar o que fazes bem e o que podes melhorar.
+            </p>
+            <div class="grid grid-3" style="margin-top: 8px;">
+              <div class="stat-card">
+                <div class="stat-label">Muito Bom (MB)</div>
+                <div class="stat-main">
+                  <span class="qual-pill qual-mb">Muito Bom</span>
+                </div>
+                <div class="stat-extra">
+                  Estás acima do esperado: dominas bem, aplicas em situações diferentes e mostras autonomia. 🚀
+                </div>
+              </div>
+              <div class="stat-card">
+                <div class="stat-label">Bom (B)</div>
+                <div class="stat-main">
+                  <span class="qual-pill qual-b">Bom</span>
+                </div>
+                <div class="stat-extra">
+                  Estás no nível esperado, mas ainda há espaço para subir com um pouco mais de foco e treino. 📈
+                </div>
+              </div>
+              <div class="stat-card">
+                <div class="stat-label">Suficiente (S)</div>
+                <div class="stat-main">
+                  <span class="qual-pill qual-s">Suficiente</span>
+                </div>
+                <div class="stat-extra">
+                  Chegas ao mínimo, mas a escola está a dizer: “se trabalhares um pouco mais, consegues bem melhor”. 🧩
+                </div>
+              </div>
+            </div>
+            <p class="hint">
+              🧠 <strong>Tradução simples:</strong> estas descrições não são rótulos — são pistas para perceberes <em>onde</em> vale a pena investir tempo.
+            </p>
+          </section>
+
+          <div class="footer-note">
+            <span class="icon">🦶</span>
+            Cada melhoria começa em passos pequenos e repetidos. Não é “mudar tudo”, é escolher 1–2 hábitos por disciplina.
+          </div>
+        </div>
+      </section>
+
+      <!-- PORTUGUÊS -->
+      <section class="tab-panel" id="tab-pt">
+        <div class="panel-scroll">
+          <section class="card">
+            <div class="card-header">
+              <div>
+                <div class="card-title">Português · visão geral</div>
+                <div class="card-subtitle">
+                  Disciplina onde tens mais dificuldade — e onde já mostraste que consegues manter um 4 estável.
+                </div>
+              </div>
+              <span class="pill pill-warn">Zona de desafio + oportunidade</span>
+            </div>
+            <div class="grid grid-2">
+              <div class="stat-card">
+                <div class="stat-label">Classificações</div>
+                <div class="stat-main">
+                  <span class="grade-pill grade-4">4</span>
+                  <span class="grade-pill grade-4">4</span>
+                  <span class="grade-pill grade-4">4</span>
+                </div>
+                <div class="stat-extra">
+                  1.º · 2.º · 3.º períodos — mantiveste o nível, mesmo numa área que te exige mais esforço mental.
+                </div>
+              </div>
+              <div class="stat-card">
+                <div class="stat-label">Pontos fortes</div>
+                <div class="stat-main">
+                  Gramática
+                  <span class="stat-tag stat-tag-good">“Matemática do PT”</span>
+                </div>
+                <div class="stat-extra">
+                  A gramática é a parte onde brilhas mais — regras, estruturas, análise. Isto é uma base muito boa.
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <section class="card">
+            <div class="card-header">
+              <div class="card-title">Avaliação qualitativa · 3 períodos</div>
+            </div>
+            <table>
+              <thead>
+                <tr>
+                  <th>Parâmetro</th>
+                  <th>1.º P</th>
+                  <th>2.º P</th>
+                  <th>3.º P</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Interpreta textos orais</td>
+                  <td><span class="qual-pill qual-b">Bom</span></td>
+                  <td><span class="qual-pill qual-b">Bom</span></td>
+                  <td><span class="qual-pill qual-mb">Muito Bom</span></td>
+                </tr>
+                <tr>
+                  <td>Textos orais (planifica e produz)</td>
+                  <td><span class="qual-pill qual-mb">Muito Bom</span></td>
+                  <td><span class="qual-pill qual-mb">Muito Bom</span></td>
+                  <td><span class="qual-pill qual-mb">Muito Bom</span></td>
+                </tr>
+                <tr>
+                  <td>Leitura de textos diversos</td>
+                  <td><span class="qual-pill qual-mb">Muito Bom</span></td>
+                  <td><span class="qual-pill qual-b">Bom</span></td>
+                  <td><span class="qual-pill qual-mb">Muito Bom</span></td>
+                </tr>
+                <tr>
+                  <td>Sentido global e estrutura dos textos</td>
+                  <td><span class="qual-pill qual-s">Suficiente</span></td>
+                  <td><span class="qual-pill qual-b">Bom</span></td>
+                  <td><span class="qual-pill qual-b">Bom</span></td>
+                </tr>
+                <tr>
+                  <td>Leitura de obras literárias</td>
+                  <td><span class="qual-pill qual-s">Suficiente</span></td>
+                  <td><span class="qual-pill qual-b">Bom</span></td>
+                  <td><span class="qual-pill qual-b">Bom</span></td>
+                </tr>
+                <tr>
+                  <td>Percurso pessoal de leitor</td>
+                  <td><span class="qual-pill qual-b">Bom</span></td>
+                  <td><span class="qual-pill qual-b">Bom</span></td>
+                  <td><span class="qual-pill qual-b">Bom</span></td>
+                </tr>
+                <tr>
+                  <td>Textos escritos (planifica e elabora)</td>
+                  <td><span class="qual-pill qual-b">Bom</span></td>
+                  <td><span class="qual-pill qual-b">Bom</span></td>
+                  <td><span class="qual-pill qual-b">Bom</span></td>
+                </tr>
+                <tr>
+                  <td>Conteúdos gramaticais</td>
+                  <td><span class="qual-pill qual-b">Bom</span></td>
+                  <td><span class="qual-pill qual-b">Bom</span></td>
+                  <td><span class="qual-pill qual-b">Bom</span></td>
+                </tr>
+              </tbody>
+            </table>
+            <p class="hint">
+              💬 <strong>Tradução:</strong> a parte de falar e ouvir está muito bem; a leitura mais profunda e a interpretação de textos literários é onde tens mais margem para crescer.
+            </p>
+          </section>
+
+          <section class="card">
+            <div class="card-header">
+              <div class="card-title">Comentário à evolução (para ti)</div>
+            </div>
+            <p class="card-subtitle">
+              Português é, assumidamente, a tua disciplina mais difícil — e mesmo assim mantiveste um 4 o ano inteiro.
+            </p>
+            <p class="hint">
+              👉 Tens ansiedade nos testes e, às vezes, confias no “tempo extra” que alguns professores dão. Nas provas nacionais isso não vai acontecer, por isso o objetivo é: <strong>ganhar velocidade e confiança</strong>, não depender do tempo extra.
+            </p>
+            <div class="grid grid-2" style="margin-top: 8px;">
+              <div>
+                <div class="textarea-label">🧠 Como eu vejo a minha evolução em Português</div>
+                <textarea placeholder="Ex.: No início do ano sentia que não percebia bem os textos literários. Agora já consigo apanhar melhor a ideia principal, mas ainda me baralho em perguntas de inferência..."></textarea>
+              </div>
+              <div>
+                <div class="textarea-label">🎯 Pequenos passos para o próximo ano</div>
+                <textarea placeholder="Sugestão: 
+• Ler 10–20 min por dia (textos literários)
+• Fazer 3–4 perguntas de interpretação (Escola Virtual)
+• Treinar testes com tempo limitado (sem tempo extra)
+• Continuar a usar a gramática como ponto forte"></textarea>
+              </div>
+            </div>
+          </section>
+
+          <section class="card">
+            <div class="card-header">
+              <div class="card-title">O que significam estes campos da escola?</div>
+            </div>
+            <p class="card-subtitle">
+              Alguns exemplos para perceberes melhor o que a escola quer dizer em cada linha.
+            </p>
+            <ul class="hint" style="margin-left: 16px; margin-top: 6px; list-style: disc;">
+              <li><strong>“Explicita o sentido global dos textos”</strong> — é perceberes a ideia principal do texto e conseguires explicá-la com as tuas palavras.</li>
+              <li><strong>“Lê obras literárias, interpretando-as...”</strong> — não é só ler; é perceber o que o autor quer transmitir, o contexto, as personagens, etc.</li>
+              <li><strong>“Desenvolve um percurso pessoal de leitor”</strong> — significa criar o hábito de ler por tua iniciativa, não só porque é pedido.</li>
+              <li><strong>“Planifica e elabora textos...”</strong> — é pensar antes de escrever, organizar ideias, fazer rascunho e rever o texto.</li>
+            </ul>
+            <p class="hint">
+              💡 Pensa nisto como “skills” específicas: se treinares cada uma um bocadinho, o conjunto (nota final) sobe naturalmente.
+            </p>
+          </section>
+
+          <div class="footer-note">
+            <span class="icon">📚</span>
+            Português não é “fraqueza”, é um <strong>projeto de longo prazo</strong>. Cada página lida e cada texto escrito contam.
+          </div>
+        </div>
+      </section>
+
+      <!-- INGLÊS -->
+      <section class="tab-panel" id="tab-en">
+        <div class="panel-scroll">
+          <section class="card">
+            <div class="card-header">
+              <div>
+                <div class="card-title">Inglês · visão geral</div>
+                <div class="card-subtitle">
+                  Disciplina onde tens facilidade natural, mas onde a prof. sente que não estás a dar tudo o que podes.
+                </div>
+              </div>
+              <span class="pill pill-mid">Podes subir com pouco esforço extra</span>
+            </div>
+            <div class="grid grid-2">
+              <div class="stat-card">
+                <div class="stat-label">Classificações</div>
+                <div class="stat-main">
+                  <span class="grade-pill grade-4">4</span>
+                  <span class="grade-pill grade-4">4</span>
+                  <span class="grade-pill grade-4">4</span>
+                </div>
+                <div class="stat-extra">
+                  Nota estável, mas abaixo do teu potencial (80–95% é a tua zona normal).
+                </div>
+              </div>
+              <div class="stat-card">
+                <div class="stat-label">Feedback da professora</div>
+                <div class="stat-main">
+                  <span class="stat-tag stat-tag-good">Muito bom em aula</span>
+                </div>
+                <div class="stat-extra">
+                  Participas, és super educado e comunicas bem — o problema é mais “não estudar para alguns testes” do que dificuldade real.
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <section class="card">
+            <div class="card-header">
+              <div class="card-title">Avaliação qualitativa · 3 períodos</div>
+            </div>
+            <table>
+              <thead>
+                <tr>
+                  <th>Parâmetro</th>
+                  <th>1.º P</th>
+                  <th>2.º P</th>
+                  <th>3.º P</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Compreende textos orais</td>
+                  <td><span class="qual-pill qual-s">Suficiente</span></td>
+                  <td><span class="qual-pill qual-s">Suficiente</span></td>
+                  <td><span class="qual-pill qual-b">Bom</span></td>
+                </tr>
+                <tr>
+                  <td>Compreende textos escritos</td>
+                  <td><span class="qual-pill qual-b">Bom</span></td>
+                  <td><span class="qual-pill qual-b">Bom</span></td>
+                  <td><span class="qual-pill qual-b">Bom</span></td>
+                </tr>
+                <tr>
+                  <td>Vocabulário e gramática</td>
+                  <td><span class="qual-pill qual-b">Bom</span></td>
+                  <td><span class="qual-pill qual-b">Bom</span></td>
+                  <td><span class="qual-pill qual-b">Bom</span></td>
+                </tr>
+                <tr>
+                  <td>Comunicação em diferentes contextos</td>
+                  <td><span class="qual-pill qual-b">Bom</span></td>
+                  <td><span class="qual-pill qual-b">Bom</span></td>
+                  <td><span class="qual-pill qual-b">Bom</span></td>
+                </tr>
+                <tr>
+                  <td>Redação de textos</td>
+                  <td><span class="qual-pill qual-mb">Muito Bom</span></td>
+                  <td><span class="qual-pill qual-b">Bom</span></td>
+                  <td><span class="qual-pill qual-b">Bom</span></td>
+                </tr>
+              </tbody>
+            </table>
+            <p class="hint">
+              🎧 <strong>Tradução:</strong> percebes bem o que lês e escreves bem; a compreensão oral e o estudo antes dos testes são os pontos onde podes subir mais.
+            </p>
+          </section>
+
+          <section class="card">
+            <div class="card-header">
+              <div class="card-title">Comentário à evolução (para ti)</div>
+            </div>
+            <p class="card-subtitle">
+              Aqui não é uma questão de “capacidade”, é mesmo de <strong>escolha</strong>: quanto queres puxar por ti em Inglês?
+            </p>
+            <p class="hint">
+              A prof. recomenda ver séries e filmes em EN com legendas em EN — isto é treino “sem parecer estudo” e ajuda muito na compreensão oral e no vocabulário.
+            </p>
+            <div class="grid grid-2" style="margin-top: 8px;">
+              <div>
+                <div class="textarea-label">🧠 Como eu vejo a minha evolução em Inglês</div>
+                <textarea placeholder="Ex.: Em aula sinto-me à vontade, mas antes de alguns testes não estudei quase nada. Sei que consigo chegar a 5 se levar mais a sério a preparação..."></textarea>
+              </div>
+              <div>
+                <div class="textarea-label">🎯 Pequenos passos para o próximo ano</div>
+                <textarea placeholder="Sugestão:
+• Ver 2–3 episódios por semana em EN com legendas EN
+• Antes dos testes: rever vocabulário e estruturas 20–30 min
+• Escrever pequenos textos (mensagens, resumos) em EN
+• Falar em EN quando possível (mesmo que pareça estranho)"></textarea>
+              </div>
+            </div>
+          </section>
+
+          <section class="card">
+            <div class="card-header">
+              <div class="card-title">O que significam estes campos da escola?</div>
+            </div>
+            <ul class="hint" style="margin-left: 16px; margin-top: 6px; list-style: disc;">
+              <li><strong>“Compreende a mensagem de textos orais”</strong> — ouvir áudios, vídeos, professores, e perceber o essencial sem tradução.</li>
+              <li><strong>“Demonstra controlo de vocabulário e estruturas”</strong> — usar as palavras certas e frases corretas, mesmo em situações novas.</li>
+              <li><strong>“Comunica de forma eficaz”</strong> — conseguir explicar ideias, fazer perguntas, responder, sem bloquear.</li>
+              <li><strong>“Redige textos coerentes e coesos”</strong> — escrever textos que fazem sentido, com início, meio e fim, e ligações entre frases.</li>
+            </ul>
+          </section>
+
+          <div class="footer-note">
+            <span class="icon">🎧</span>
+            Inglês é uma ferramenta para o resto da vida — quanto mais cedo investires, mais fácil tudo se torna.
+          </div>
+        </div>
+      </section>
+
+      <!-- HISTÓRIA -->
+      <section class="tab-panel" id="tab-hist">
+        <div class="panel-scroll">
+          <section class="card">
+            <div class="card-header">
+              <div>
+                <div class="card-title">História · visão geral</div>
+                <div class="card-subtitle">
+                  Subiste de 4 para 5 e mantiveste — sinal de estudo consistente e boa compreensão dos fenómenos históricos.
+                </div>
+              </div>
+              <span class="pill pill-good">Evolução positiva</span>
+            </div>
+            <div class="grid grid-2">
+              <div class="stat-card">
+                <div class="stat-label">Classificações</div>
+                <div class="stat-main">
+                  <span class="grade-pill grade-4">4</span>
+                  <span class="grade-pill grade-5">5</span>
+                  <span class="grade-pill grade-5">5</span>
+                </div>
+                <div class="stat-extra">
+                  Mostra que, quando organizas o estudo, consegues subir e manter o nível.
+                </div>
+              </div>
+              <div class="stat-card">
+                <div class="stat-label">Pontos fortes</div>
+                <div class="stat-main">
+                  <span class="stat-tag stat-tag-good">Fontes históricas</span>
+                </div>
+                <div class="stat-extra">
+                  Análise de textos, imagens, mapas e gráficos com sentido crítico.
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <section class="card">
+            <div class="card-header">
+              <div class="card-title">Comentário à evolução (para ti)</div>
+            </div>
+            <p class="card-subtitle">
+              História mostra bem o que acontece quando decides investir um pouco mais: a nota sobe e estabiliza.
+            </p>
+            <div class="grid grid-2" style="margin-top: 8px;">
+              <div>
+                <div class="textarea-label">🧠 Como eu vejo a minha evolução em História</div>
+                <textarea placeholder="Ex.: Passei de 4 para 5 quando comecei a fazer resumos e linhas do tempo. Percebo melhor as relações entre acontecimentos..."></textarea>
+              </div>
+              <div>
+                <div class="textarea-label">🎯 Pequenos passos para o próximo ano</div>
+                <textarea placeholder="Sugestão:
+• Fazer linhas do tempo dos temas principais
+• Rever mapas e gráficos antes dos testes
+• Explicar em voz alta um acontecimento histórico como se fosse uma história"></textarea>
+              </div>
+            </div>
+          </section>
+
+          <section class="card">
+            <div class="card-header">
+              <div class="card-title">O que significam estes campos da escola?</div>
+            </div>
+            <ul class="hint" style="margin-left: 16px; margin-top: 6px; list-style: disc;">
+              <li><strong>“Localiza no tempo e no espaço”</strong> — saber “quando” e “onde” algo aconteceu.</li>
+              <li><strong>“Distingue aspetos demográficos, económicos, sociais, políticos”</strong> — perceber que a História não é só datas, mas também pessoas, dinheiro, leis, etc.</li>
+              <li><strong>“Analisa diferentes tipos de fontes”</strong> — usar documentos, imagens, mapas para tirar conclusões.</li>
+              <li><strong>“Formula hipóteses de interpretação”</strong> — ter opinião própria fundamentada sobre o que aconteceu e porquê.</li>
+            </ul>
+          </section>
+
+          <div class="footer-note">
+            <span class="icon">🗺️</span>
+            História treina o teu pensamento crítico — ótimo complemento para Matemática e Ciências.
+          </div>
+        </div>
+      </section>
+
+      <!-- GEOGRAFIA -->
+      <section class="tab-panel" id="tab-geo">
+        <div class="panel-scroll">
+          <section class="card">
+            <div class="card-header">
+              <div>
+                <div class="card-title">Geografia · visão geral</div>
+                <div class="card-subtitle">
+                  Evolução semelhante à de História: de 4 para 5 e mantiveste.
+                </div>
+              </div>
+              <span class="pill pill-good">Boa leitura do mundo</span>
+            </div>
+            <div class="stat-card">
+              <div class="stat-label">Classificações</div>
+              <div class="stat-main">
+                <span class="grade-pill grade-4">4</span>
+                <span class="grade-pill grade-5">5</span>
+                <span class="grade-pill grade-5">5</span>
+              </div>
+              <div class="stat-extra">
+                Mostra que consegues articular bem fenómenos geográficos e usar mapas e dados com sentido crítico.
+              </div>
+            </div>
+          </section>
+
+          <section class="card">
+            <div class="textarea-label">🧠 Comentário à evolução (para ti)</div>
+            <textarea placeholder="Ex.: Percebo melhor agora como os fenómenos geográficos se ligam (clima, população, economia...). Os mapas já não me assustam tanto."></textarea>
+            <div class="textarea-label" style="margin-top: 8px;">🎯 Pequenos passos para o próximo ano</div>
+            <textarea placeholder="Sugestão:
+• Rever mapas e legendas antes dos testes
+• Fazer esquemas sobre causas e consequências dos fenómenos
+• Fazer perguntas em aula quando algo não fizer sentido"></textarea>
+          </section>
+
+          <section class="card">
+            <div class="card-header">
+              <div class="card-title">O que significam estes campos da escola?</div>
+            </div>
+            <ul class="hint" style="margin-left: 16px; margin-top: 6px; list-style: disc;">
+              <li><strong>“Lê e interpreta mapas”</strong> — perceber o que o mapa está a mostrar (escala, legenda, cores, símbolos).</li>
+              <li><strong>“Compreende fenómenos geográficos”</strong> — entender como clima, relevo, população, economia se ligam.</li>
+              <li><strong>“Mobiliza vocabulário e técnicas geográficas”</strong> — usar termos certos (latitude, densidade, etc.) e ferramentas (gráficos, mapas).</li>
+            </ul>
+          </section>
+
+          <div class="footer-note">
+            <span class="icon">🌍</span>
+            Geografia ajuda-te a ler o mundo — ótimo treino para pensamento estruturado.
+          </div>
+        </div>
+      </section>
+
+      <!-- MATEMÁTICA -->
+      <section class="tab-panel" id="tab-mat">
+        <div class="panel-scroll">
+          <section class="card">
+            <div class="card-header">
+              <div>
+                <div class="card-title">Matemática · visão geral</div>
+                <div class="card-subtitle">
+                  Um dos teus talentos claros — mas ainda não totalmente refletido na nota final.
+                </div>
+              </div>
+              <span class="pill pill-mid">Potencial de 5</span>
+            </div>
+            <div class="grid grid-2">
+              <div class="stat-card">
+                <div class="stat-label">Classificações</div>
+                <div class="stat-main">
+                  <span class="grade-pill grade-4">4</span>
+                  <span class="grade-pill grade-4">4</span>
+                  <span class="grade-pill grade-4">4</span>
+                </div>
+                <div class="stat-extra">
+                  Andas entre 80–95% e a prof. vê-te como aluno de 5 — o 4 mostra que há detalhes a afinar.
+                </div>
+              </div>
+              <div class="stat-card">
+                <div class="stat-label">Feedback da professora</div>
+                <div class="stat-main">
+                  <span class="stat-tag stat-tag-warn">Exercícios incompletos</span>
+                  <span class="stat-tag stat-tag-mid">Falta de estudo em alguns conteúdos</span>
+                </div>
+                <div class="stat-extra">
+                  Falhas em exercícios diretos, não usas calculadora quando é permitido, e às vezes chegas ao fim do teste mais tarde.
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <section class="card">
+            <div class="card-header">
+              <div class="card-title">Pontos-chave da reunião com a professora</div>
+            </div>
+            <ul class="hint" style="margin-left: 16px; margin-top: 6px; list-style: disc;">
+              <li>Baixaste no segundo teste por <strong>exercícios incompletos</strong> e <strong>falta de estudo</strong> em conteúdos básicos.</li>
+              <li>Por vezes não usas a <strong>calculadora</strong> quando é permitido — isso faz-te perder tempo e foco.</li>
+              <li>Acabas alguns testes mais tarde porque a prof. deixa — nas provas nacionais isso não vai acontecer.</li>
+              <li>Falhaste um exercício direto (4) mas acertaste num problema mais difícil (5) — mostra que tens capacidade, mas faltou atenção ao básico.</li>
+              <li>A organização das respostas e riscos leva a erros desnecessários.</li>
+              <li>A prof. sugeriu: <strong>2 exercícios por dia</strong>, especialmente de tradução de problemas PT → Mat.</li>
+            </ul>
+          </section>
+
+          <section class="card">
+            <div class="card-header">
+              <div class="card-title">Comentário à evolução (para ti)</div>
+            </div>
+            <p class="card-subtitle">
+              Matemática é claramente uma área forte tua — aqui o objetivo não é “sobreviver”, é <strong>chegar ao nível que sabes que consegues</strong>.
+            </p>
+            <div class="grid grid-2" style="margin-top: 8px;">
+              <div>
+                <div class="textarea-label">🧠 Como eu vejo a minha evolução em Matemática</div>
+                <textarea placeholder="Ex.: Sei que consigo 5, mas às vezes não estudo o suficiente ou distraio-me nos testes. Os problemas mais difíceis até me correm bem, mas perco pontos em coisas simples..."></textarea>
+              </div>
+              <div>
+                <div class="textarea-label">🎯 Pequenos passos para o próximo ano</div>
+                <textarea placeholder="Sugestão:
+• 2 exercícios por dia (especialmente problemas PT → Mat)
+• Usar calculadora sempre que for permitido
+• Treinar fazer testes com tempo real (sem prolongar)
+• Organizar melhor o rascunho e as respostas (menos riscos, mais clareza)"></textarea>
+              </div>
+            </div>
+          </section>
+
+          <section class="card">
+            <div class="card-header">
+              <div class="card-title">O que significam estes campos da escola?</div>
+            </div>
+            <ul class="hint" style="margin-left: 16px; margin-top: 6px; list-style: disc;">
+              <li><strong>“Interpreta e traduz matematicamente a informação de um problema”</strong> — é exatamente a parte de transformar PT → Mat (equações, esquemas, etc.).</li>
+              <li><strong>“Resolve problemas de diversos tipos”</strong> — aplicar o que sabes em situações novas, não só repetir exercícios iguais aos do caderno.</li>
+              <li><strong>“Desenvolve pensamento computacional”</strong> — pensar por passos, criar estratégias, quase como programar uma solução.</li>
+            </ul>
+          </section>
+
+          <div class="footer-note">
+            <span class="icon">🧮</span>
+            Matemática é um dos teus “super poderes” — pequenos ajustes podem transformar o 4 num 5 consistente.
+          </div>
+        </div>
+      </section>
+
+      <!-- CIÊNCIAS NATURAIS -->
+      <section class="tab-panel" id="tab-cn">
+        <div class="panel-scroll">
+          <section class="card">
+            <div class="card-header">
+              <div class="card-title">Ciências Naturais · visão geral</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-label">Classificações</div>
+              <div class="stat-main">
+                <span class="grade-pill grade-5">5</span>
+                <span class="grade-pill grade-4">4</span>
+                <span class="grade-pill grade-5">5</span>
+              </div>
+              <div class="stat-extra">
+                Começaste muito bem, baixaste um pouco e voltaste a subir — boa capacidade de recuperação.
+              </div>
+            </div>
+          </section>
+
+          <section class="card">
+            <div class="textarea-label">🧠 Comentário à evolução (para ti)</div>
+            <textarea placeholder="Ex.: Quando revejo a matéria logo depois das aulas, sinto que os testes correm melhor. Quando deixo acumular, perco detalhes."></textarea>
+            <div class="textarea-label" style="margin-top: 8px;">🎯 Pequenos passos para o próximo ano</div>
+            <textarea placeholder="Sugestão:
+• Rever apontamentos no próprio dia
+• Fazer esquemas simples dos temas
+• Ligar os conteúdos a exemplos do dia a dia (corpo, ambiente, etc.)"></textarea>
+          </section>
+
+          <section class="card">
+            <div class="card-header">
+              <div class="card-title">O que significam estes campos da escola?</div>
+            </div>
+            <ul class="hint" style="margin-left: 16px; margin-top: 6px; list-style: disc;">
+              <li><strong>“Usa e articula conhecimentos com rigor”</strong> — aplicar o que aprendes em situações novas.</li>
+              <li><strong>“Problematiza e executa atividades práticas”</strong> — fazer experiências, levantar hipóteses, testar.</li>
+              <li><strong>“Formula e comunica opiniões críticas”</strong> — ter opinião sobre temas de Ciência, Tecnologia, Sociedade e Ambiente.</li>
+            </ul>
+          </section>
+
+          <div class="footer-note">
+            <span class="icon">🔬</span>
+            Ciências ajuda-te a perceber o mundo físico e biológico — ótimo complemento para FQ.
+          </div>
+        </div>
+      </section>
+
+      <!-- FÍSICO-QUÍMICA -->
+      <section class="tab-panel" id="tab-fq">
+        <div class="panel-scroll">
+          <section class="card">
+            <div class="card-header">
+              <div class="card-title">Físico-Química · visão geral</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-label">Classificações</div>
+              <div class="stat-main">
+                <span class="grade-pill grade-4">4</span>
+                <span class="grade-pill grade-5">5</span>
+                <span class="grade-pill grade-5">5</span>
+              </div>
+              <div class="stat-extra">
+                Evolução muito boa, com domínio crescente dos laboratórios e da linguagem científica.
+              </div>
+            </div>
+          </section>
+
+          <section class="card">
+            <div class="textarea-label">🧠 Comentário à evolução (para ti)</div>
+            <textarea placeholder="Ex.: No início tinha mais dúvidas, mas com as experiências e exercícios comecei a perceber melhor os fenómenos."></textarea>
+            <div class="textarea-label" style="margin-top: 8px;">🎯 Pequenos passos para o próximo ano</div>
+            <textarea placeholder="Sugestão:
+• Organizar bem dados e unidades nos problemas
+• Rever relatórios de laboratório
+• Explicar em voz alta o que acontece numa experiência (causa → efeito)"></textarea>
+          </section>
+
+          <section class="card">
+            <div class="card-header">
+              <div class="card-title">O que significam estes campos da escola?</div>
+            </div>
+            <ul class="hint" style="margin-left: 16px; margin-top: 6px; list-style: disc;">
+              <li><strong>“Interpreta factos, teorias e situações”</strong> — perceber o que a teoria diz e como se aplica.</li>
+              <li><strong>“Manuseia materiais e instrumentos”</strong> — segurança e responsabilidade em laboratório.</li>
+              <li><strong>“Utiliza linguagem científica adequada”</strong> — usar termos corretos e explicar com clareza.</li>
+            </ul>
+          </section>
+
+          <div class="footer-note">
+            <span class="icon">⚗️</span>
+            FQ junta Matemática + Ciência — uma área onde o teu perfil encaixa muito bem.
+          </div>
+        </div>
+      </section>
+
+      <!-- EDUCAÇÃO VISUAL -->
+      <section class="tab-panel" id="tab-ev">
+        <div class="panel-scroll">
+          <section class="card">
+            <div class="card-header">
+              <div class="card-title">Educação Visual · visão geral</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-label">Classificações</div>
+              <div class="stat-main">
+                <span class="grade-pill grade-5">5</span>
+                <span class="grade-pill grade-5">5</span>
+                <span class="grade-pill grade-5">5</span>
+              </div>
+              <div class="stat-extra">
+                Consistência total — criatividade, organização de portefólio e boa autoanálise.
+              </div>
+            </div>
+          </section>
+
+          <section class="card">
+            <div class="textarea-label">🧠 Comentário à evolução (para ti)</div>
+            <textarea placeholder="Ex.: Sinto-me à vontade a criar e organizar o portefólio. Esta disciplina é um espaço onde consigo relaxar e ao mesmo tempo ser exigente comigo."></textarea>
+            <div class="textarea-label" style="margin-top: 8px;">🎯 Pequenos passos para o próximo ano</div>
+            <textarea placeholder="Sugestão:
+• Explorar projetos pessoais (desenho, design, etc.)
+• Usar EV para treinar foco e cumprimento de prazos
+• Guardar trabalhos de que tenhas mais orgulho"></textarea>
+          </section>
+
+          <section class="card">
+            <div class="card-header">
+              <div class="card-title">O que significam estes campos da escola?</div>
+            </div>
+            <ul class="hint" style="margin-left: 16px; margin-top: 6px; list-style: disc;">
+              <li><strong>“Realiza pesquisas segundo a Metodologia de Projeto”</strong> — investigar antes de criar.</li>
+              <li><strong>“Arquiva e organiza o portefólio”</strong> — manter registo do teu trabalho de forma clara.</li>
+              <li><strong>“Faz autoanálise do seu desempenho”</strong> — perceber o que fizeste bem e o que podes melhorar.</li>
+            </ul>
+          </section>
+
+          <div class="footer-note">
+            <span class="icon">🎨</span>
+            EV é um bom sítio para treinar criatividade e disciplina ao mesmo tempo.
+          </div>
+        </div>
+      </section>
+
+      <!-- EDUCAÇÃO FÍSICA -->
+      <section class="tab-panel" id="tab-ef">
+        <div class="panel-scroll">
+          <section class="card">
+            <div class="card-header">
+              <div class="card-title">Educação Física · visão geral</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-label">Classificações</div>
+              <div class="stat-main">
+                <span class="grade-pill grade-5">5</span>
+                <span class="grade-pill grade-5">5</span>
+                <span class="grade-pill grade-5">5</span>
+              </div>
+              <div class="stat-extra">
+                Cooperação, respeito, regras e capacidades motoras muito boas.
+              </div>
+            </div>
+          </section>
+
+          <section class="card">
+            <div class="textarea-label">🧠 Comentário à evolução (para ti)</div>
+            <textarea placeholder="Ex.: Gosto de trabalhar em equipa e sinto que EF me ajuda a gerir energia e stress."></textarea>
+            <div class="textarea-label" style="margin-top: 8px;">🎯 Pequenos passos para o próximo ano</div>
+            <textarea placeholder="Sugestão:
+• Manter o espírito de equipa
+• Usar o desporto para equilibrar estudo e bem-estar
+• Definir pequenos objetivos físicos pessoais (resistência, força, etc.)"></textarea>
+          </section>
+
+          <div class="footer-note">
+            <span class="icon">⚽</span>
+            EF é uma aliada importante para o teu bem-estar físico e mental.
+          </div>
+        </div>
+      </section>
+
+      <!-- TIC -->
+      <section class="tab-panel" id="tab-tic">
+        <div class="panel-scroll">
+          <section class="card">
+            <div class="card-header">
+              <div class="card-title">TIC · Multimédia · visão geral</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-label">Classificações</div>
+              <div class="stat-main">
+                <span class="grade-pill">-</span>
+                <span class="grade-pill">-</span>
+                <span class="grade-pill grade-5">5</span>
+              </div>
+              <div class="stat-extra">
+                Entrou mais tarde, mas terminaste com Muito Bom em todos os parâmetros qualitativos.
+              </div>
+            </div>
+          </section>
+
+          <section class="card">
+            <div class="textarea-label">🧠 Comentário à evolução (para ti)</div>
+            <textarea placeholder="Ex.: Gosto de trabalhar com tecnologias e criar conteúdos. Sinto que aqui consigo aprender rápido."></textarea>
+            <div class="textarea-label" style="margin-top: 8px;">🎯 Pequenos passos para o próximo ano</div>
+            <textarea placeholder="Sugestão:
+• Explorar ferramentas digitais fora da escola
+• Criar pequenos projetos (vídeo, apresentação, etc.)
+• Respeitar sempre direitos de autor e regras digitais"></textarea>
+          </section>
+
+          <section class="card">
+            <div class="card-header">
+              <div class="card-title">O que significam estes campos da escola?</div>
+            </div>
+            <ul class="hint" style="margin-left: 16px; margin-top: 6px; list-style: disc;">
+              <li><strong>“Criação de conteúdos”</strong> — usar apps para produzir algo (vídeo, imagem, apresentação).</li>
+              <li><strong>“Análise crítica da informação”</strong> — não acreditar em tudo o que vês online; saber filtrar.</li>
+              <li><strong>“Regras de comunicação em ambientes digitais”</strong> — respeito, privacidade, segurança online.</li>
+            </ul>
+          </section>
+
+          <div class="footer-note">
+            <span class="icon">💻</span>
+            TIC é uma ferramenta para quase tudo o que vais fazer no futuro.
+          </div>
+        </div>
+      </section>
+
+      <!-- CIDADANIA -->
+      <section class="tab-panel" id="tab-cid">
+        <div class="panel-scroll">
+          <section class="card">
+            <div class="card-header">
+              <div class="card-title">Cidadania e Desenvolvimento · visão geral</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-label">Classificações</div>
+              <div class="stat-main">
+                <span class="grade-pill grade-5">5</span>
+                <span class="grade-pill grade-5">5</span>
+                <span class="grade-pill grade-5">5</span>
+              </div>
+              <div class="stat-extra">
+                Mostras cooperação, respeito, cumprimento de regras e contributo para um clima positivo.
+              </div>
+            </div>
+          </section>
+
+          <section class="card">
+            <div class="textarea-label">🧠 Comentário à evolução (para ti)</div>
+            <textarea placeholder="Ex.: Gosto de trabalhar em grupo e sinto que contribuo para um ambiente bom na turma."></textarea>
+            <div class="textarea-label" style="margin-top: 8px;">🎯 Pequenos passos para o próximo ano</div>
+            <textarea placeholder="Sugestão:
+• Continuar a ser exemplo de respeito
+• Participar ativamente em projetos de turma/escola
+• Usar esta disciplina para desenvolver competências sociais"></textarea>
+          </section>
+
+          <div class="footer-note">
+            <span class="icon">🤝</span>
+            Cidadania mostra o tipo de pessoa que estás a tornar-te — não é só sobre notas.
+          </div>
+        </div>
+      </section>
+
+      <!-- FILOSOFIA -->
+      <section class="tab-panel" id="tab-fil">
+        <div class="panel-scroll">
+          <section class="card">
+            <div class="card-header">
+              <div class="card-title">Filosofia · visão geral</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-label">Classificações</div>
+              <div class="stat-main">
+                <span class="grade-pill grade-5">5</span>
+                <span class="grade-pill grade-5">5</span>
+                <span class="grade-pill grade-5">5</span>
+              </div>
+              <div class="stat-extra">
+                Pensas, argumentas, contra-argumentas e fundamentas ideias com respeito — excelente base para qualquer área.
+              </div>
+            </div>
+          </section>
+
+          <section class="card">
+            <div class="textarea-label">🧠 Comentário à evolução (para ti)</div>
+            <textarea placeholder="Ex.: Gosto de discutir ideias e ouvir opiniões diferentes. Filosofia ajuda-me a pensar melhor."></textarea>
+            <div class="textarea-label" style="margin-top: 8px;">🎯 Pequenos passos para o próximo ano</div>
+            <textarea placeholder="Sugestão:
+• Guardar algumas ideias em notas
+• Tentar explicar conceitos filosóficos a alguém
+• Fazer perguntas “porquê?” com mais frequência"></textarea>
+          </section>
+
+          <div class="footer-note">
+            <span class="icon">💭</span>
+            Filosofia treina o teu “software mental” — como pensas, decides e argumentas.
+          </div>
+        </div>
+      </section>
+
+      <!-- TEATRO -->
+      <section class="tab-panel" id="tab-teatro">
+        <div class="panel-scroll">
+          <section class="card">
+            <div class="card-header">
+              <div class="card-title">Teatro e Comunicação · visão geral</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-label">Classificações</div>
+              <div class="stat-main">
+                <span class="grade-pill">-</span>
+                <span class="grade-pill">-</span>
+                <span class="grade-pill grade-5">5</span>
+              </div>
+              <div class="stat-extra">
+                Entraste mais tarde e terminaste logo com Muito Bom em quase todos os parâmetros.
+              </div>
+            </div>
+          </section>
+
+          <section class="card">
+            <div class="textarea-label">🧠 Comentário à evolução (para ti)</div>
+            <textarea placeholder="Ex.: Teatro ajudou-me a ganhar confiança a falar em público e a trabalhar em grupo."></textarea>
+            <div class="textarea-label" style="margin-top: 8px;">🎯 Pequenos passos para o próximo ano</div>
+            <textarea placeholder="Sugestão:
+• Usar técnicas de teatro para apresentações noutras disciplinas
+• Trabalhar expressão vocal e corporal
+• Aceitar feedback como parte natural do processo criativo"></textarea>
+          </section>
+
+          <section class="card">
+            <div class="card-header">
+              <div class="card-title">O que significam estes campos da escola?</div>
+            </div>
+            <ul class="hint" style="margin-left: 16px; margin-top: 6px; list-style: disc;">
+              <li><strong>“Domina estruturas dramáticas”</strong> — perceber como funciona uma cena, um texto, uma personagem.</li>
+              <li><strong>“Aceita críticas e coopera com o grupo”</strong> — saber ouvir, ajustar e contribuir.</li>
+              <li><strong>“Adequa as possibilidades expressivas da voz”</strong> — usar a voz de forma consciente (volume, ritmo, respiração).</li>
+            </ul>
+          </section>
+
+          <div class="footer-note">
+            <span class="icon">🎭</span>
+            Teatro é um laboratório para a tua comunicação — em qualquer língua.
+          </div>
+        </div>
+      </section>
+
+      <!-- ALEMÃO -->
+      <section class="tab-panel" id="tab-de">
+        <div class="panel-scroll">
+          <section class="card">
+            <div class="card-header">
+              <div class="card-title">Alemão · visão geral</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-label">Classificações</div>
+              <div class="stat-main">
+                <span class="grade-pill grade-5">5</span>
+                <span class="grade-pill grade-5">5</span>
+                <span class="grade-pill grade-5">5</span>
+              </div>
+              <div class="stat-extra">
+                Talento claro, com apoio em casa — zona de conforto forte.
+              </div>
+            </div>
+          </section>
+
+          <section class="card">
+            <div class="textarea-label">🧠 Comentário à evolução (para ti)</div>
+            <textarea placeholder="Ex.: Alemão é mais natural para mim por causa da família. Sinto que consigo ir ainda mais longe na escrita."></textarea>
+            <div class="textarea-label" style="margin-top: 8px;">🎯 Pequenos passos para o próximo ano</div>
+            <textarea placeholder="Sugestão:
+• Escrever pequenos textos sobre o dia a dia em alemão
+• Ler notícias ou pequenos artigos em DE
+• Falar em alemão em casa em alguns momentos específicos"></textarea>
+          </section>
+
+          <section class="card">
+            <div class="card-header">
+              <div class="card-title">O que significam estes campos da escola?</div>
+            </div>
+            <ul class="hint" style="margin-left: 16px; margin-top: 6px; list-style: disc;">
+              <li><strong>“Escreve textos simples e curtos”</strong> — conseguir comunicar por escrito de forma clara, mesmo com vocabulário básico.</li>
+              <li><strong>“Exprime-se em monólogos/diálogos curtos”</strong> — falar em situações simples do dia a dia.</li>
+              <li><strong>“Identifica palavras-chave”</strong> — perceber o essencial de textos e áudios, mesmo que não entendas tudo.</li>
+            </ul>
+          </section>
+
+          <div class="footer-note">
+            <span class="icon">🇩🇪</span>
+            Alemão é uma vantagem competitiva grande — vale a pena continuar a cuidar bem desta língua.
+          </div>
+        </div>
+      </section>
+
+      <!-- B.U+ -->
+      <section class="tab-panel" id="tab-bu">
+        <div class="panel-scroll">
+          <section class="card">
+            <div class="card-header">
+              <div class="card-title">B.U+ · visão geral</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-label">Classificações</div>
+              <div class="stat-main">
+                <span class="grade-pill grade-5">5</span>
+                <span class="grade-pill grade-5">5</span>
+                <span class="grade-pill grade-5">5</span>
+              </div>
+              <div class="stat-extra">
+                Organização, reflexão, motivação — usas bem este espaço para crescer como pessoa.
+              </div>
+            </div>
+          </section>
+
+          <section class="card">
+            <div class="textarea-label">🧠 Comentário à evolução (para ti)</div>
+            <textarea placeholder="Ex.: O B.U+ ajuda-me a perceber melhor como estou (emocionalmente, socialmente) e a organizar objetivos."></textarea>
+            <div class="textarea-label" style="margin-top: 8px;">🎯 Pequenos passos para o próximo ano</div>
+            <textarea placeholder="Sugestão:
+• Usar o diário 'Be Your Story' com regularidade
+• Definir 2–3 objetivos por período (estudo, sono, bem-estar)
+• Rever no fim do período o que funcionou melhor"></textarea>
+          </section>
+
+          <div class="footer-note">
+            <span class="icon">📓</span>
+            B.U+ é o “painel de controlo” do teu próprio desenvolvimento.
+          </div>
+        </div>
+      </section>
+
+      <!-- CONCLUSÃO -->
+      <section class="tab-panel" id="tab-conclusao">
+        <div class="panel-scroll">
+          <section class="card conclusion-highlight">
+            <p>
+              💡 <strong>Versão curta:</strong> tens muitas áreas de força (Matemática, Alemão, Ciências, FQ, EV, EF, Filosofia, Cidadania, B.U+, Teatro)
+              e duas zonas onde podes crescer muito com pequenos passos consistentes: <strong>Português</strong> e <strong>Inglês</strong>.
+            </p>
+            <p style="margin-top: 8px;">
+              Não precisas de mudar tudo de uma vez. O plano pode ser simples:
+            </p>
+            <ul class="hint" style="margin-left: 16px; margin-top: 6px; list-style: disc;">
+              <li>Em <strong>Português</strong>: leitura diária curta + interpretação + gestão de tempo em testes.</li>
+              <li>Em <strong>Inglês</strong>: séries/filmes em EN com legendas EN + revisão antes dos testes.</li>
+              <li>Em <strong>Matemática</strong>: 2 exercícios por dia + usar calculadora quando é permitido + organizar melhor o rascunho.</li>
+            </ul>
+            <p style="margin-top: 8px;">
+              O resto das disciplinas mostra que tens <strong>caráter, disciplina e capacidade</strong>. O objetivo agora é alinhar o teu esforço com o teu potencial.
+            </p>
+            <p style="margin-top: 8px;">
+              Se te comparares com alguém, que seja com o <strong>Alexandre do ano passado</strong>. E o Alexandre deste ano já está claramente melhor. 🚀
+            </p>
+          </section>
+
+          <section class="card">
+            <div class="card-header">
+              <div class="card-title">Checklist para o próximo ano</div>
+            </div>
+            <ul class="hint" style="margin-left: 16px; margin-top: 6px; list-style: disc;">
+              <li>📚 <strong>Português:</strong> 10–20 min de leitura literária em média por dia + exercícios de interpretação.</li>
+              <li>🎧 <strong>Inglês:</strong> séries/filmes em EN com legendas EN + revisão antes dos testes.</li>
+              <li>🧮 <strong>Matemática:</strong> 2 exercícios por dia (especialmente problemas PT → Mat) + usar calculadora quando permitido.</li>
+              <li>🔬 <strong>Ciências/FQ:</strong> rever apontamentos logo após as aulas.</li>
+              <li>📓 <strong>B.U+ / bem-estar:</strong> usar o diário para ajustar sono, estudo e tempo livre.</li>
+            </ul>
+          </section>
+
+          <section class="card">
+            <div class="card-header">
+              <div class="card-title">Mensagem final</div>
+            </div>
+            <p class="hint">
+              Não és a tua nota mais baixa, nem o teu melhor teste. És o conjunto de tudo: esforço, caráter, curiosidade, respeito, talento.
+            </p>
+            <p class="hint" style="margin-top: 6px;">
+              Este painel não é para te pressionar — é para te dar <strong>clareza</strong> e <strong>poder de escolha</strong>. Tu decides onde queres subir um nível.
+            </p>
+            <p class="hint" style="margin-top: 6px;">
+              E a verdade é simples: <strong>já estás num caminho muito bom</strong>. Agora é só afinar alguns detalhes. 😉
+            </p>
+          </section>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    const buttons = document.querySelectorAll(".tab-button");
+    const panels = document.querySelectorAll(".tab-panel");
+    const title = document.querySelector(".content-header h1");
+    const subtitle = document.querySelector(".content-header p");
+
+    const titles = {
+      overview: {
+        title: "📊 Visão geral",
+        subtitle: "Um painel para veres, com calma, o caminho que fizeste este ano — disciplina a disciplina."
+      },
+      pt: {
+        title: "📚 Português",
+        subtitle: "A disciplina mais desafiante para ti — e onde já mostraste muita resistência e evolução."
+      },
+      en: {
+        title: "🎧 Inglês",
+        subtitle: "Tens facilidade natural — agora é alinhar o esforço com o potencial."
+      },
+      hist: {
+        title: "📜 História",
+        subtitle: "Subiste e mantiveste o nível — sinal de estudo consistente."
+      },
+      geo: {
+        title: "🗺️ Geografia",
+        subtitle: "Boa leitura do mundo e dos fenómenos geográficos."
+      },
+      mat: {
+        title: "🧮 Matemática",
+        subtitle: "Um dos teus talentos — com pequenos ajustes, o 5 está ao alcance."
+      },
+      cn: {
+        title: "🔬 Ciências Naturais",
+        subtitle: "Boa base científica e capacidade de recuperação."
+      },
+      fq: {
+        title: "⚗️ Físico-Química",
+        subtitle: "Matemática + Ciência — combinação que te favorece."
+      },
+      ev: {
+        title: "🎨 Educação Visual",
+        subtitle: "Criatividade, organização e autoanálise em alta."
+      },
+      ef: {
+        title: "⚽ Educação Física",
+        subtitle: "Trabalho em equipa, respeito e aptidão física."
+      },
+      tic: {
+        title: "💻 TIC · Multimédia",
+        subtitle: "Tecnologia como ferramenta de criação e pensamento crítico."
+      },
+      cid: {
+        title: "🤝 Cidadania e Desenvolvimento",
+        subtitle: "Mostra quem és como colega e cidadão."
+      },
+      fil: {
+        title: "💭 Filosofia",
+        subtitle: "Treino de pensamento, argumentos e respeito pelas ideias."
+      },
+      teatro: {
+        title: "🎭 Teatro e Comunicação",
+        subtitle: "Confiança, expressão e trabalho de grupo."
+      },
+      de: {
+        title: "🇩🇪 Alemão",
+        subtitle: "Uma das tuas grandes forças linguísticas."
+      },
+      bu: {
+        title: "📓 B.U+",
+        subtitle: "Painel de controlo do teu próprio desenvolvimento."
+      },
+      conclusao: {
+        title: "✅ Conclusão geral",
+        subtitle: "Juntar tudo e decidir os próximos pequenos passos."
+      }
+    };
+
+    buttons.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const tab = btn.getAttribute("data-tab");
+
+        buttons.forEach((b) => b.classList.remove("active"));
+        panels.forEach((p) => p.classList.remove("active"));
+
+        btn.classList.add("active");
+        document.getElementById("tab-" + tab).classList.add("active");
+
+        if (titles[tab]) {
+          title.innerHTML = titles[tab].title + ' <span class="title-pill">3.º Período · 8.º ano</span>';
+          subtitle.textContent = titles[tab].subtitle;
+        }
+      });
+    });
+  </script>
+</body>
+</html>
